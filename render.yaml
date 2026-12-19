@@ -1,0 +1,12 @@
+# One-click deploy on Render (https://render.com): New -> Blueprint -> pick this repo.
+services:
+  - type: web
+    name: read-aloud-api
+    runtime: docker
+    rootDir: server
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: API_KEY
+        generateValue: true

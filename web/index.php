@@ -2,12 +2,12 @@
 /**
  * Read Aloud – single-file PHP web app.
  *
- * Text comes from the Python REST API (proxied through this file).
+ * Text comes from the Read Aloud REST API (proxied through this file).
  * Clicking the speaker icon reads the text with the browser's built-in
  * voices (Web Speech API) – no Google services, no translation.
  */
 
-// URL of the Python API (override with the TTS_API_URL environment variable)
+// URL of the Read Aloud API (override with the TTS_API_URL environment variable)
 $API_URL = getenv('TTS_API_URL') ?: 'http://127.0.0.1:5000';
 
 function call_api(string $path): array
@@ -168,7 +168,7 @@ function loadVoices() {
 if (synth) synth.addEventListener('voiceschanged', loadVoices);
 voiceSel.addEventListener('change', () => localStorage.setItem('tts-voice-' + langSel.value, voiceSel.value));
 
-// ---------- Text from the Python API (via PHP) ----------
+// ---------- Text from the Read Aloud API (via PHP) ----------
 async function loadTexts() {
     synth?.cancel(); resetButton();
     textsEl.innerHTML = '';
@@ -202,7 +202,7 @@ fetch('?action=languages')
         loadVoices();
         loadTexts();
     })
-    .catch(() => statusEl.textContent = 'Text API is not reachable. Start the Python API first.');
+    .catch(() => statusEl.textContent = 'Text API is not reachable. Start the Read Aloud API (server/) first.');
 </script>
 </body>
 </html>
